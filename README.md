@@ -1,50 +1,101 @@
-# Welcome to your Expo app 👋
+# 🛒 Cement Store – Product Listing with Cart Limit
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This project is a **React Native (Expo)** app that shows cement products in a grid and allows you to add them to your cart with a fun, interactive quantity selector — just like live shopping sites!
 
-## Get started
+---
 
-1. Install dependencies
+## 📌 What This App Does
+- Shows a **list of cement products** with name, price, discount, and image.
+- Lets you **add items to your cart** with a green "Add" button.
+- Once you click "Add", it changes into quantity controls:
+  ```
+  [<<] [-] [Qty] [+] [>>]
+  ```
+  - `<<` decreases quantity by 5  
+  - `-` decreases by 1  
+  - `+` increases by 1  
+  - `>>` increases by 5
+- Keeps **track of total cart quantity** in real time in the header.
+- **Cart limit is 20 items total**.  
+  - If you reach the limit, it shows a **red error message**:  
+    ```
+    Maximum 20 allowed per order. Please place another order if required.
+    ```
+  - All **increment buttons are disabled** once the limit is reached.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## ⚙️ How It Works 
 
-   ```bash
-   npx expo start
-   ```
+### **`App`**
+This is where everything starts. It:
+- Loads the list of dummy products.
+- Keeps track of **how many of each product is in the cart**.
+- Calculates the **total quantity** of all products combined.
+- Passes this info down to the product cards and header.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### **`handleAdd(productId)`**
+- Runs when you click **"Add"** for a product.
+- Sets that product’s quantity to `1` in the cart.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+### **`handleUpdateQuantity(productId, change)`**
+- Runs when you press `+`, `-`, `>>`, or `<<`.
+- Calculates the **new quantity**.
+- Makes sure:
+  - You can’t go **below 0**.
+  - You can’t go **above 20 total items in the cart**.
+- If the change would break the 20 limit, it **stops** and shows the error.
 
-When you're ready, run:
+---
 
+### **`calculateTotalQuantity()`**
+- Adds up all product quantities to find the **total items in your cart**.
+
+---
+
+### **`isMaxLimitReached()`**
+- Checks if the total cart quantity is **already 20**.
+- If true, it disables all increment buttons.
+
+---
+
+### **`Header`**
+- Shows the **cart icon** and total items count at the top of the screen.
+- Looks nice with an orange background.
+
+---
+
+### **`ProductCard`**
+- Shows product info (image, name, price, MRP, discount).
+- Displays either:
+  - The green **"Add"** button  
+  - OR the **quantity selector** if already in cart.
+- Displays the **red error message** if max cart limit is reached.
+
+---
+
+## 🎨 Colors Used
+- Background: **Slate Gray** (soft and easy on eyes)
+- Add Button: **Green** (`#328616`)
+- Error Message: **Bright Red**
+
+---
+
+## 📱 Responsive Design
+- Layout adjusts to fit small, medium, and large screens.
+- Product grid changes columns automatically for different devices.
+
+---
+
+## 🚀 How to Run
 ```bash
-npm run reset-project
+# Install dependencies
+npm install
+
+# Start the Expo project
+npx expo start
 ```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
